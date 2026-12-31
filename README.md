@@ -41,12 +41,15 @@ git status
 git add .
 git commit -m "Fix : Deploy website changes"
 git push
+git push -u origin main
 ```
 
-For the first push from a new local branch, set its upstream:
+For the run locally:
 
 ```bash
-git push -u origin main
+
+
+python3 -m http.server 8080 --directory /Users/sumit/Desktop/ravi/public_html
 ```
 
 To push a particular branch by name:
@@ -63,6 +66,8 @@ Configure these under **Settings → Secrets and variables → Actions**:
 
 - Secrets: `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD`.
 - Repository variable: `FTP_SERVER_DIR` must be set exactly to `./`, because the FTP login root is the website's `public_html` directory. Add it as a repository variable, not as a secret; the workflow stops before connecting for any other value.
+
+The workflow uses explicit FTPS on port 21 with strict certificate validation. Set `FTP_SERVER` to the Hostinger-provided hostname that matches the FTP certificate; a hostname or IP that does not match will fail safely before deployment.
 
 The workflow excludes uploads, PHP, environment files, database/config files, server `.htaccess`, generated-data folders, development metadata, and `README.md`. It does not enable `dangerous-clean-slate`. Review the dry-run output under **GitHub → Actions → Deploy to Hostinger (dry run)** before authorizing any live deployment; do not turn off dry-run until the target and proposed file changes are verified.
 

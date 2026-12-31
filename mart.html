@@ -3,47 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Majdoors Mart | Shop Construction Materials Online</title>
+<title>Majdoors Mart | Building Materials & Hardware Store</title>
 <meta name="description" content="Shop quality construction materials at best prices. Switches, pipes, plywood, steel rods, tiles, wires, cement, paints, tools and more.">
+<link rel="canonical" href="https://majdoors.com/mart.html">
+<meta property="og:title" content="Majdoors Mart | Building Materials & Hardware Store">
+<meta property="og:description" content="Shop cement, steel, electrical, plumbing, paints, flooring & hardware at wholesale prices.">
+<meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
-<script>tailwind.config={theme:{extend:{colors:{navy:'#0a2540',orange:'#f97316',lightgray:'#f3f4f6'},fontFamily:{sans:['Inter','system-ui','sans-serif']},animation:{float:'float 5s ease-in-out infinite','fade-up':'fadeUp 0.6s ease-out','pulse-green':'pulseGreen 2s infinite','slide-in-right':'slideInRight 0.3s ease-out','slide-in-up':'slideInUp 0.4s ease-out','bounce-in':'bounceIn 0.5s ease-out','shimmer':'shimmer 2s infinite'},keyframes:{float:{'0%,100%':{transform:'translateY(0px)'},'50%':{transform:'translateY(-12px)'}},fadeUp:{'0%':{opacity:'0',transform:'translateY(20px)'},'100%':{opacity:'1',transform:'translateY(0)'}},pulseGreen:{'0%,100%':{boxShadow:'0 0 0 0 rgba(34,197,94,0.7)'},'70%':{boxShadow:'0 0 0 10px rgba(34,197,94,0)'}},slideInRight:{'0%':{transform:'translateX(100%)',opacity:'0'},'100%':{transform:'translateX(0)',opacity:'1'}},slideInUp:{'0%':{transform:'translateY(30px)',opacity:'0'},'100%':{transform:'translateY(0)',opacity:'1'}},bounceIn:{'0%':{transform:'scale(0.3)',opacity:'0'},'50%':{transform:'scale(1.05)'},'100%':{transform:'scale(1)',opacity:'1'}},shimmer:{'0%':{backgroundPosition:'-200% 0'},'100%':{backgroundPosition:'200% 0'}}}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{navy:'#0a2540',orange:'#f97316',lightgray:'#f3f4f6'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/ibo-theme.css">
 </head>
-<body class="bg-white text-gray-800 font-sans selection:bg-orange selection:text-white" style="display:none">
+<body class="bg-[#f6f7f9] text-gray-900 font-sans selection:bg-orange selection:text-white" style="display:none">
     <div id="navbar-container"></div>
     <div id="modals-container"></div>
-    <main class="pt-16 max-w-7xl mx-auto px-6 py-8" data-page="mart">
 
-<a href="index.html" class="text-orange font-semibold flex items-center gap-2 mb-6 hover:gap-3 transition-all no-underline"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    <main class="pt-16" data-page="mart">
+        <!-- IBO-style Store Header Bar -->
+        <section class="bg-navy text-white py-8 px-4 sm:px-6 border-b border-white/10">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <a href="index.html" class="text-orange text-xs font-semibold inline-flex items-center gap-1.5 mb-2 no-underline hover:underline"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Majdoors Mart</h1>
+                    <p class="text-gray-300 text-sm mt-1">Wholesale & retail building materials — delivered to your site.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+                    <div class="relative flex-1 sm:w-72">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="text" id="productSearch" placeholder="Search cement, pipes, paints, tools..." class="w-full bg-white text-gray-900 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange" oninput="filterProducts()">
+                    </div>
+                    <select id="sortProducts" class="bg-white text-gray-900 rounded-lg px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-orange" onchange="filterProducts()">
+                        <option value="">Sort: Featured</option>
+                        <option value="priceLow">Price: Low to High</option>
+                        <option value="priceHigh">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+        </section>
 
-<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
-<div><h1 class="text-3xl font-extrabold"><i class="fas fa-shopping-cart text-orange"></i> Majdoors Mart</h1><p class="text-gray-500 mt-1">Quality construction materials at best prices</p></div>
-<div class="flex gap-3">
-<input type="text" id="productSearch" placeholder="Search products..." class="border border-gray-200 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-orange-400 w-48" oninput="filterProducts()">
-<select id="sortProducts" class="border border-gray-200 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-orange-400" onchange="filterProducts()"><option value="">Sort By</option><option value="priceLow">Price: Low to High</option><option value="priceHigh">Price: High to Low</option><option value="rating">Top Rated</option></select>
-</div>
-</div>
-
-<div class="flex flex-wrap gap-8">
-<aside class="w-full md:w-56 space-y-4">
-<h3 class="font-bold text-sm text-gray-500 uppercase tracking-wider">Categories</h3>
-<div class="space-y-1">
-<div class="category-chip active" data-cat="all">All Products</div>
-<div class="category-chip" data-cat="electrical"><i class="fas fa-bolt text-yellow-500"></i> Electrical</div>
-<div class="category-chip" data-cat="plumbing"><i class="fas fa-faucet text-blue-500"></i> Plumbing</div>
-<div class="category-chip" data-cat="paints"><i class="fas fa-paint-roller text-purple-500"></i> Paints</div>
-<div class="category-chip" data-cat="flooring"><i class="fas fa-th-large text-red-400"></i> Flooring</div>
-<div class="category-chip" data-cat="hardware"><i class="fas fa-tools text-gray-600"></i> Hardware</div>
-<div class="category-chip" data-cat="construction"><i class="fas fa-cubes text-gray-500"></i> Construction</div>
-</div>
-</aside>
-<div class="flex-1"><div class="grid grid-cols-2 md:grid-cols-3 gap-5" id="productsGrid"></div></div>
-</div>
-
+        <!-- Category Strip + Product Grid -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <aside class="w-full lg:w-60 shrink-0">
+                    <div class="bg-white border border-gray-200 rounded-xl p-4 lg:sticky lg:top-20">
+                        <h3 class="font-bold text-xs text-gray-500 uppercase tracking-wider mb-3">Shop by Category</h3>
+                        <div class="category-strip flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+                            <div class="category-chip active" data-cat="all"><i class="fas fa-th mr-1.5"></i> All Products</div>
+                            <div class="category-chip" data-cat="electrical"><i class="fas fa-bolt text-yellow-500 mr-1.5"></i> Electrical</div>
+                            <div class="category-chip" data-cat="plumbing"><i class="fas fa-faucet text-blue-500 mr-1.5"></i> Plumbing</div>
+                            <div class="category-chip" data-cat="paints"><i class="fas fa-paint-roller text-purple-500 mr-1.5"></i> Paints</div>
+                            <div class="category-chip" data-cat="flooring"><i class="fas fa-th-large text-red-400 mr-1.5"></i> Flooring</div>
+                            <div class="category-chip" data-cat="hardware"><i class="fas fa-tools text-gray-600 mr-1.5"></i> Hardware</div>
+                            <div class="category-chip" data-cat="construction"><i class="fas fa-cubes text-gray-500 mr-1.5"></i> Construction</div>
+                        </div>
+                    </div>
+                </aside>
+                <div class="flex-1 min-w-0">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5" id="productsGrid"></div>
+                </div>
+            </div>
+        </section>
     </main>
+
     <div id="footer-container"></div>
     <script src="js/api.js?v=22"></script>
     <script src="js/main.js?v=22"></script>

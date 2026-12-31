@@ -1,348 +1,338 @@
 <!DOCTYPE html>
-<!-- TEST 123456 -->
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Majdoors | Expert Hands. Reliable Work. </title>
-    <meta name="description"
-        content="Majdoors connects homeowners, builders, and businesses with verified construction workers, interior experts, and quality building materials across India.">
-    <link rel = "icon" type ="image/png" href = "/favicon.png">
-    <link rel="icon" href="/favicon.png" sizes="any">
-    <link rel="apple-touch-icon" href="/favicon.png">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-        rel="stylesheet">
+    <title>Majdoors | Shop Home Building &amp; Improvement Materials Online</title>
+    <meta name="description" content="Majdoors is your one-stop shop for home building &amp; improvement products — tiles, electricals, power tools, plywood, hardware, paints, bathroom, plumbing, kitchen &amp; verified workers.">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="IN">
+    <meta name="geo.placename" content="India">
+    <link rel="canonical" href="https://majdoors.com/">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Majdoors">
+    <meta property="og:title" content="Majdoors | Shop Home Building &amp; Improvement Materials Online">
+    <meta property="og:description" content="Branded construction materials, interior products, and verified workers delivered directly to your doorstep or site.">
+    <meta property="og:url" content="https://majdoors.com/">
+    <meta property="og:image" content="https://majdoors.com/img/slider_materials.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Majdoors",
+      "url": "https://majdoors.com/",
+      "logo": "https://majdoors.com/favicon.png",
+      "description": "Online marketplace for home building materials, hardware, interiors, and verified construction workers in India."
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
-    <script>tailwind.config = { theme: { extend: { colors: { navy: '#0a2540', orange: '#f97316', lightgray: '#f3f4f6' }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }, animation: { float: 'float 5s ease-in-out infinite', 'fade-up': 'fadeUp 0.6s ease-out', 'pulse-green': 'pulseGreen 2s infinite', 'slide-in-right': 'slideInRight 0.3s ease-out', 'slide-in-up': 'slideInUp 0.4s ease-out', 'bounce-in': 'bounceIn 0.5s ease-out', 'shimmer': 'shimmer 2s infinite' }, keyframes: { float: { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-12px)' } }, fadeUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }, pulseGreen: { '0%,100%': { boxShadow: '0 0 0 0 rgba(34,197,94,0.7)' }, '70%': { boxShadow: '0 0 0 10px rgba(34,197,94,0)' } }, slideInRight: { '0%': { transform: 'translateX(100%)', opacity: '0' }, '100%': { transform: 'translateX(0)', opacity: '1' } }, slideInUp: { '0%': { transform: 'translateY(30px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }, bounceIn: { '0%': { transform: 'scale(0.3)', opacity: '0' }, '50%': { transform: 'scale(1.05)' }, '100%': { transform: 'scale(1)', opacity: '1' } }, shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } } } } } }</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ibo-theme.css">
 </head>
+<body>
 
-<body class="bg-white text-gray-800 font-sans selection:bg-orange selection:text-white" style="display:none">
-    <div id="navbar-container"></div>
-    <div id="modals-container"></div>
+    <!-- Compact Single-Row White Majdoors Header with Hover Categories Dropdown -->
+    <header class="bg-white sticky top-0 z-50 border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="index.html" class="flex items-center gap-2 no-underline shrink-0">
+                    <i class="fas fa-hard-hat text-2xl text-[#0a2540]"></i>
+                    <span class="text-2xl font-extrabold tracking-tight"><span class="text-[#0a2540]">Maj</span><span class="text-[#f97316]">doors</span></span>
+                </a>
 
-    <main class="pt-16" data-page="index">
-
-        <!-- Hero Section -->
-        <section class="hero-bg text-white py-24 md:py-32 px-6 text-center relative overflow-hidden">
-            <div class="absolute top-10 left-10 text-6xl opacity-5 animate-float"><i class="fas fa-hard-hat"></i></div>
-            <div class="absolute bottom-20 right-10 text-5xl opacity-5 animate-float" style="animation-delay:1s"><i
-                    class="fas fa-hammer"></i></div>
-            <div class="absolute top-1/3 right-1/4 text-4xl opacity-5 animate-float" style="animation-delay:2s"><i
-                    class="fas fa-wrench"></i></div>
-            <div class="max-w-5xl mx-auto relative z-10">
-                   <div class="animate-[fadeUp_0.6s]">
-
-    <span class="inline-block bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-sm font-medium mb-5">
-        <i class="fas fa-hard-hat"></i> India's Trusted Construction Marketplace
-    </span>
-
-    <div class="mb-6">
-        <a href="tel:+919279509297"
-            class="inline-flex items-center gap-3 bg-orange text-white font-extrabold text-2xl md:text-4xl px-8 py-4 rounded-full shadow-lg hover:scale-105 transition">
-            <i class="fas fa-phone"></i>
-            Call Now: +91 92795 09297
-        </a>
-    </div>
-
-    <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
-        Hire Verified Workers<br>
-        <span class="text-orange">Build With Confidence</span>
-    </h1>
-
-    <p class="text-lg md:text-xl mt-5 text-gray-300 max-w-3xl mx-auto">
-        Connect with skilled construction professionals, interior experts, and trusted suppliers—all in one place. Fast booking, transparent pricing, and reliable service for every project.
-    </p>
-
-</div>
-                <!-- Counters -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 max-w-3xl mx-auto">
-                    <div>
-                        <p class="counter-value" data-target="500">0</p>
-                        <p class="text-sm text-gray-400 mt-1">Skilled Workers</p>
-                    </div>
-                    <div>
-                        <p class="counter-value" data-target="300">0</p>
-                        <p class="text-sm text-gray-400 mt-1">Projects Done</p>
-                    </div>
-                    <div>
-                        <p class="counter-value" data-target="1000">0</p>
-                        <p class="text-sm text-gray-400 mt-1">Products</p>
-                    </div>
-                    <div>
-                        <p class="counter-value" data-target="10">0</p>
-                        <p class="text-sm text-gray-400 mt-1">Cities</p>
+                <div class="mj-cat-drop-wrap hidden sm:inline-block">
+                    <button type="button" class="mj-cat-drop-btn"><i class="fas fa-bars text-xs"></i> Categories <i class="fas fa-chevron-down text-[10px]"></i></button>
+                    <div class="mj-cat-menu">
+                        <div class="mj-cat-menu-inner">
+                            <div class="mj-cat-row"><a href="mart.html?cat=flooring">Tiles <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Wall+Tiles">Wall Tiles</a><a href="mart.html?q=Floor+Tiles">Floor Tiles</a><a href="mart.html?q=Vitrified">Vitrified Tiles</a></div></div>
+                            <div class="mj-cat-row"><a href="mart.html?cat=electrical">Electricals <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Wire">Wires &amp; Cables</a><a href="mart.html?q=Switch">Switches &amp; Sockets</a><a href="mart.html?q=MCB">MCB &amp; RCCB</a><a href="mart.html?q=Geyser">Geysers</a><a href="mart.html?q=Inverter">Inverters &amp; Stabilizers</a></div></div>
+                            <div class="mj-cat-row"><a href="mart.html?cat=hardware">Power &amp; Hand Tools <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Drill">Drill Machines</a><a href="mart.html?q=Spanner">Spanners &amp; Wrenches</a><a href="mart.html?q=Blade">Cutting Blades</a><a href="mart.html?q=Screwdriver">Screwdrivers</a></div></div>
+                            <div class="mj-cat-row"><a href="mart.html?cat=construction">Plywood &amp; Laminates <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Plywood">Plywood</a><a href="mart.html?q=Laminate">Decorative Laminates</a><a href="mart.html?q=MDF">MDF / HDHMR Boards</a><a href="mart.html?q=Blockboard">Blockboards</a></div></div>
+                            <div class="mj-cat-row"><a href="mart.html?cat=hardware">Hardware <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Cabinet">Cabinet Hardware</a><a href="mart.html?q=Door">Door Hardware</a><a href="mart.html?q=Kitchen">Kitchen Hardware</a><a href="mart.html?q=Sliding">Wardrobe Sliding Fittings</a></div></div>
+                            <div class="mj-cat-row"><a href="mart.html?cat=paints">Paints <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Interior+Paint">Interior Paints</a><a href="mart.html?q=Exterior+Paint">Exterior Paints</a><a href="mart.html?q=Adhesive">Adhesives &amp; Sealants</a><a href="mart.html?q=Waterproofing">Waterproofing</a></div></div>
+                            <div class="mj-cat-row"><a href="mart.html?cat=electrical">Lighting &amp; Fans <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=LED">LED Bulbs &amp; Panels</a><a href="mart.html?q=Ceiling+Fan">Ceiling Fans</a><a href="mart.html?q=Exhaust">Exhaust Fans</a></div></div>
+                            <div class="mj-cat-row"><a href="mart.html?cat=plumbing">Bathroom <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Shower">Shower Heads</a><a href="mart.html?q=Basin">Wash Basins</a><a href="mart.html?q=Toilet">Toilets &amp; Flush Tanks</a><a href="mart.html?q=Diverter">Taps &amp; Diverters</a></div></div>
+                            <div class="mj-cat-row"><a href="mart.html?cat=plumbing">Plumbing <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Pipe">SWR &amp; Water Pipes</a><a href="mart.html?q=Tank">Overhead Tanks</a><a href="mart.html?q=Pump">Pumps</a></div></div>
+                            <div class="mj-cat-row"><a href="interiors.html">Kitchen <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Sink">Kitchen Sinks</a><a href="mart.html?q=Faucet">Kitchen Faucets</a><a href="interiors.html">Modular Kitchen</a></div></div>
+                            <div class="mj-cat-row"><a href="mart.html?cat=electrical">Appliances <i class="fas fa-chevron-right text-[10px] opacity-60"></i></a><div class="mj-sub-menu"><a href="mart.html?q=Geyser">Water Heaters</a><a href="mart.html?q=Chimney">Chimneys</a><a href="mart.html?q=Gas+Stove">Gas Stoves</a></div></div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="absolute bottom-0 left-0 w-full h-28 bg-gradient-to-t from-white to-transparent"></div>
-        </section>
 
-        <!-- Services + Mart Cards -->
-        <div class="max-w-7xl mx-auto px-6 -mt-16 relative z-20 reveal">
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-gradient-to-br from-sky-50 via-white to-emerald-50 rounded-3xl shadow-2xl p-7 transition-all hover:shadow-sky-200/60 cursor-pointer border border-sky-100 group relative overflow-hidden"
-                    onclick="window.location.href='services.html'">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-sky-100/60 rounded-bl-full"></div>
-                    <div class="flex justify-between items-start">
-                        <div class="relative">
-                            <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold mb-4">
-                                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> Live worker availability
-                            </div>
-                            <div class="w-20 h-20 bg-sky-100 rounded-2xl flex items-center justify-center mb-4"><i
-                                    class="fas fa-hard-hat text-5xl text-sky-600"></i></div>
-                            <h2 class="text-2xl font-bold">Book Skilled Workers</h2>
-                            <p class="text-gray-600 mt-1">Find nearby plumbers, electricians, cleaning and installation professionals by location.</p>
-                            <div class="flex flex-wrap gap-2 mt-3 text-xs font-semibold">
-                                <span class="bg-white/80 border border-sky-100 text-sky-700 px-3 py-1 rounded-full"><i class="fas fa-location-dot"></i> Near your site</span>
-                                <span class="bg-white/80 border border-emerald-100 text-emerald-700 px-3 py-1 rounded-full"><i class="fas fa-clock"></i> Book a time slot</span>
-                            </div>
-                        </div><i
-                            class="fas fa-arrow-right text-sky-600 text-xl group-hover:translate-x-1 transition-transform relative"></i>
-                    </div>
-                    <div class="grid grid-cols-3 gap-3 mt-5">
-                        <div class="bg-white/80 p-3 rounded-xl text-center hover:bg-sky-100 transition cursor-pointer border border-sky-50"
-                            onclick="event.stopPropagation();window.location.href='services.html?role=Electrician'">
-                            <i class="fas fa-bolt text-sky-600"></i>
-                            <p class="text-xs font-medium mt-1">Electrician</p>
-                        </div>
-                        <div class="bg-white/80 p-3 rounded-xl text-center hover:bg-sky-100 transition cursor-pointer border border-sky-50"
-                            onclick="event.stopPropagation();window.location.href='services.html?role=Plumber'">
-                            <i class="fas fa-wrench text-sky-600"></i>
-                            <p class="text-xs font-medium mt-1">Plumber</p>
-                        </div>
-                        <div class="bg-white/80 p-3 rounded-xl text-center hover:bg-sky-100 transition cursor-pointer border border-sky-50"
-                            onclick="event.stopPropagation();window.location.href='services.html?role=Home Cleaning'">
-                            <i class="fas fa-broom text-sky-600"></i>
-                            <p class="text-xs font-medium mt-1">Home Cleaning</p>
-                        </div>
-                        <div class="bg-white/80 p-3 rounded-xl text-center hover:bg-sky-100 transition cursor-pointer border border-sky-50"
-                            onclick="event.stopPropagation();window.location.href='services.html?role=Carpenter'">
-                            <i class="fas fa-hammer text-sky-600"></i>
-                            <p class="text-xs font-medium mt-1">Carpenter</p>
-                        </div>
-                        <div class="bg-white/80 p-3 rounded-xl text-center hover:bg-sky-100 transition cursor-pointer border border-sky-50"
-                            onclick="event.stopPropagation();window.location.href='services.html?role=Painter'">
-                            <i class="fas fa-paint-roller text-sky-600"></i>
-                            <p class="text-xs font-medium mt-1">Painter</p>
-                        </div>
-                        <div class="bg-white/80 p-3 rounded-xl text-center hover:bg-sky-100 transition cursor-pointer border border-sky-50"
-                            onclick="event.stopPropagation();window.location.href='services.html?role=Home Installation'">
-                            <i class="fas fa-screwdriver-wrench text-sky-600"></i>
-                            <p class="text-xs font-medium mt-1">Home Installation</p>
-                        </div>
-                    </div>
-                    <button
-                        class="mt-6 w-full py-2.5 border-2 border-sky-600 text-sky-700 rounded-full hover:bg-sky-600 hover:text-white transition font-semibold text-sm"
-                        onclick="event.stopPropagation();window.location.href='services.html'">Find Available Workers
-                        &rarr;</button>
-                </div>
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-gray-800">
+                <a href="index.html" class="no-underline text-gray-800 hover:text-[#f97316]">Home</a>
+                <a href="services.html" class="no-underline text-gray-800 hover:text-[#f97316]">Services</a>
+                <a href="mart.html" class="no-underline text-gray-800 hover:text-[#f97316]">Mart</a>
+                <a href="interiors.html" class="no-underline text-gray-800 hover:text-[#f97316]">Interiors</a>
+                <a href="about.html" class="no-underline text-gray-800 hover:text-[#f97316]">About</a>
+                <a href="contact.html" class="no-underline text-gray-800 hover:text-[#f97316]">Contact</a>
+            </nav>
 
-                <div class="bg-white rounded-3xl shadow-2xl p-7 transition-all hover:shadow-orange-200/50 cursor-pointer border border-orange-100 group relative overflow-hidden"
-                    onclick="window.location.href='mart.html'">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-bl-full"></div>
-                    <div class="flex justify-between items-start">
-                        <div class="relative">
-                            <div class="inline-flex items-center gap-2 bg-orange-100 text-orange px-3 py-1 rounded-full text-xs font-bold mb-4">
-                                <i class="fas fa-cart-shopping"></i> Materials store
-                            </div>
-                            <div class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center mb-4"><i
-                                    class="fas fa-store text-5xl text-orange"></i></div>
-                            <h2 class="text-2xl font-bold">Order Building Materials</h2>
-                            <p class="text-gray-600 mt-1">Shop electrical, plumbing, hardware, paints and flooring products.</p>
-                            <div class="flex flex-wrap gap-2 mt-3 text-xs font-semibold">
-                                <span class="bg-orange-50 border border-orange-100 text-orange px-3 py-1 rounded-full"><i class="fas fa-box"></i> Stock & prices</span>
-                                <span class="bg-orange-50 border border-orange-100 text-orange px-3 py-1 rounded-full"><i class="fas fa-truck"></i> Material delivery</span>
-                            </div>
-                        </div><i
-                            class="fas fa-arrow-right text-orange text-xl group-hover:translate-x-1 transition-transform relative"></i>
-                    </div>
-                    <div class="grid grid-cols-3 gap-3 mt-5">
-                        <div class="bg-orange-50/70 p-3 rounded-xl text-center hover:bg-orange-100 transition cursor-pointer border border-orange-100"
-                            onclick="event.stopPropagation();window.location.href='mart.html?cat=electrical'">
-                            <i class="fas fa-plug text-orange"></i>
-                            <p class="text-xs font-medium mt-1">Electrical</p>
-                        </div>
-                        <div class="bg-orange-50/70 p-3 rounded-xl text-center hover:bg-orange-100 transition cursor-pointer border border-orange-100"
-                            onclick="event.stopPropagation();window.location.href='mart.html?cat=plumbing'">
-                            <i class="fas fa-water text-orange"></i>
-                            <p class="text-xs font-medium mt-1">Plumbing</p>
-                        </div>
-                        <div class="bg-orange-50/70 p-3 rounded-xl text-center hover:bg-orange-100 transition cursor-pointer border border-orange-100"
-                            onclick="event.stopPropagation();window.location.href='mart.html?cat=hardware'">
-                            <i class="fas fa-border-all text-orange"></i>
-                            <p class="text-xs font-medium mt-1">Hardware</p>
-                        </div>
-                        <div class="bg-orange-50/70 p-3 rounded-xl text-center hover:bg-orange-100 transition cursor-pointer border border-orange-100"
-                            onclick="event.stopPropagation();window.location.href='mart.html?cat=construction'">
-                            <i class="fas fa-charging-station text-orange"></i>
-                            <p class="text-xs font-medium mt-1">Construction</p>
-                        </div>
-                        <div class="bg-orange-50/70 p-3 rounded-xl text-center hover:bg-orange-100 transition cursor-pointer border border-orange-100"
-                            onclick="event.stopPropagation();window.location.href='mart.html?cat=flooring'">
-                            <i class="fas fa-th-large text-orange"></i>
-                            <p class="text-xs font-medium mt-1">Flooring</p>
-                        </div>
-                        <div class="bg-orange-50/70 p-3 rounded-xl text-center hover:bg-orange-100 transition cursor-pointer border border-orange-100"
-                            onclick="event.stopPropagation();window.location.href='mart.html?cat=paints'">
-                            <i class="fas fa-paint-roller text-orange"></i>
-                            <p class="text-xs font-medium mt-1">Paints</p>
-                        </div>
-                    </div>
-                    <button
-                        class="mt-6 w-full py-2.5 border-2 border-orange text-orange rounded-full hover:bg-orange hover:text-white transition font-semibold text-sm"
-                        onclick="event.stopPropagation();window.location.href='mart.html'">Shop Materials &rarr;</button>
-                </div>
+            <div class="flex items-center gap-3 shrink-0">
+                <form class="hidden md:flex items-center bg-white border border-gray-200 rounded-full px-3 py-1.5 w-48 lg:w-56" onsubmit="event.preventDefault();window.location.href='mart.html?q='+encodeURIComponent(this.q.value);">
+                    <i class="fas fa-search text-gray-400 text-xs mr-2"></i>
+                    <input name="q" type="text" placeholder="Search services or products..." class="w-full text-xs text-gray-800 focus:outline-none">
+                </form>
+                <a href="orders.html" class="text-gray-600 hover:text-[#f97316] text-base" aria-label="Notifications"><i class="fas fa-bell"></i></a>
+                <a href="checkout.html" class="relative text-gray-700 hover:text-[#f97316] text-base" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="absolute -top-2 -right-2.5 bg-[#f97316] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </a>
+                <a href="login.html" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 flex items-center justify-center text-sm no-underline" aria-label="Account"><i class="fas fa-user"></i></a>
+                <button type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden w-9 h-9 rounded-lg border border-gray-200 text-gray-800 hover:bg-gray-50 flex items-center justify-center" aria-label="Menu">
+                    <i class="fas fa-bars text-base"></i>
+                </button>
             </div>
         </div>
 
-        <!-- Interior Design Consultation -->
-        <div class="max-w-7xl mx-auto px-6 mt-12 reveal">
-            <div class="relative overflow-hidden rounded-3xl shadow-2xl min-h-[320px] bg-navy cursor-pointer group"
-                onclick="window.location.href='interiors.html'">
-                <img src="img/interior_offer.png" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition duration-700" alt="Interior design consultation">
-                <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/20"></div>
-                <div class="relative z-10 p-8 md:p-12 max-w-3xl text-white">
-                    <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 backdrop-blur px-4 py-2 rounded-full text-sm font-bold mb-6">
-                        <i class="fas fa-couch text-orange"></i> Interior Design Studio
-                    </div>
-                    <h2 class="text-4xl md:text-6xl font-extrabold leading-tight">Home to beautiful interiors</h2>
-                    <p class="text-white/80 text-lg mt-4 max-w-2xl">Wardrobes, modular kitchens, false ceilings and complete home design ideas tailored for your space.</p>
-                    <div class="flex flex-col sm:flex-row gap-3 mt-8">
-                        <button class="bg-rose-500 hover:bg-rose-600 text-white px-7 py-3 rounded-full font-bold tracking-wide" onclick="event.stopPropagation();openInteriorWhatsApp()">
-                            <i class="fab fa-whatsapp"></i> Book Free Consultation
-                        </button>
-                        <button class="bg-white/10 border border-white/30 hover:bg-white/20 text-white px-7 py-3 rounded-full font-bold" onclick="event.stopPropagation();window.location.href='interiors.html'">
-                            Explore Designs <i class="fas fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden px-4 pb-2.5 bg-white">
+            <form class="flex items-center bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5" onsubmit="event.preventDefault();window.location.href='mart.html?q='+encodeURIComponent(this.q.value);">
+                <i class="fas fa-search text-gray-400 text-xs mr-2"></i>
+                <input name="q" type="text" placeholder="Search products, brands or services..." class="w-full bg-transparent text-xs text-gray-800 focus:outline-none">
+            </form>
         </div>
 
-        <!-- Image Slider/Carousel -->
-        <div class="max-w-7xl mx-auto px-6 mt-20 reveal">
-            <h3 class="text-2xl font-bold mb-5"><i class="fas fa-images text-orange"></i> Explore More</h3>
-            <div class="hero-slider relative rounded-3xl overflow-hidden shadow-xl" id="heroSlider">
-                <div class="slider-track flex transition-transform duration-700 ease-in-out" id="sliderTrack">
-                    <!-- Dynamic slides will be injected here -->
-                </div>
-                <!-- Arrows -->
-                <button onclick="moveSlider(-1)"
-                    class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/30 backdrop-blur rounded-full flex items-center justify-center text-navy hover:bg-white transition shadow-lg z-10"><i
-                        class="fas fa-chevron-left"></i></button>
-                <button onclick="moveSlider(1)"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/30 backdrop-blur rounded-full flex items-center justify-center text-navy hover:bg-white transition shadow-lg z-10"><i
-                        class="fas fa-chevron-right"></i></button>
-                <!-- Dots -->
-                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="sliderDots">
-                    <!-- Dynamic dots will be injected here -->
-                </div>
+        <!-- Mobile Hamburger Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-3 shadow-lg max-h-[80vh] overflow-y-auto">
+            <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+                <a href="index.html" class="px-3 py-2 rounded-lg bg-gray-50 text-gray-800 no-underline hover:bg-[#fff7ed] hover:text-[#f97316]">Home</a>
+                <a href="services.html" class="px-3 py-2 rounded-lg bg-gray-50 text-gray-800 no-underline hover:bg-[#fff7ed] hover:text-[#f97316]">Services</a>
+                <a href="mart.html" class="px-3 py-2 rounded-lg bg-gray-50 text-gray-800 no-underline hover:bg-[#fff7ed] hover:text-[#f97316]">Mart</a>
+                <a href="interiors.html" class="px-3 py-2 rounded-lg bg-gray-50 text-gray-800 no-underline hover:bg-[#fff7ed] hover:text-[#f97316]">Interiors</a>
+                <a href="about.html" class="px-3 py-2 rounded-lg bg-gray-50 text-gray-800 no-underline hover:bg-[#fff7ed] hover:text-[#f97316]">About</a>
+                <a href="contact.html" class="px-3 py-2 rounded-lg bg-gray-50 text-gray-800 no-underline hover:bg-[#fff7ed] hover:text-[#f97316]">Contact</a>
             </div>
+            <details class="border border-gray-200 rounded-lg px-3 py-2">
+                <summary class="text-sm font-bold text-[#0a2540] cursor-pointer">Categories</summary>
+                <div class="grid grid-cols-2 gap-1.5 mt-2 text-xs font-medium">
+                    <a href="mart.html?cat=flooring" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Tiles</a>
+                    <a href="mart.html?cat=electrical" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Electricals</a>
+                    <a href="mart.html?cat=hardware" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Power &amp; Hand Tools</a>
+                    <a href="mart.html?cat=construction" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Plywood &amp; Laminates</a>
+                    <a href="mart.html?cat=hardware" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Hardware</a>
+                    <a href="mart.html?cat=paints" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Paints</a>
+                    <a href="mart.html?cat=electrical" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Lighting &amp; Fans</a>
+                    <a href="mart.html?cat=plumbing" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Bathroom</a>
+                    <a href="mart.html?cat=plumbing" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Plumbing</a>
+                    <a href="interiors.html" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Kitchen</a>
+                    <a href="mart.html?cat=electrical" class="py-1 text-gray-700 no-underline hover:text-[#f97316]">Appliances</a>
+                </div>
+            </details>
         </div>
+    </header>
 
-        <!-- Testimonials + FAQ -->
-        <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 reveal">
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919279509297" target="_blank" rel="noopener" class="mj-wa-float" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Hero Banner Carousel -->
+    <section class="relative bg-gradient-to-r from-[#d8ecfa] via-[#eef6fc] to-[#d8ecfa] overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 py-10 md:py-16 grid md:grid-cols-2 items-center gap-8">
             <div>
-                <h3 class="text-2xl font-bold"><i class="fas fa-star text-orange"></i> What Customers Say</h3>
-                <div class="mt-6 space-y-4" id="publicReviewsGrid">
-                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <div class="flex items-center gap-3 mb-3"><img src="https://api.dicebear.com/9.x/initials/svg?seed=Rakesh%20Kumar"
-     class="w-10 h-10 rounded-full object-cover">
-                            <div>
-                                <p class="font-semibold text-sm">Rakesh Kumar</p>
-                                <div class="rating-star text-xs">★★★★★</div>
-                            </div>
-                        </div>
-                        <p class="text-gray-600 text-sm">"Amazing service &mdash; plumber arrived within 1 hour! Highly
-                            professional and clean work."</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <div class="flex items-center gap-3 mb-3"><img src="https://api.dicebear.com/9.x/initials/svg?seed=Sneha%20Patel"
-     class="w-10 h-10 rounded-full object-cover">
-                            <div>
-                                <p class="font-semibold text-sm">Sneha Patel</p>
-                                <div class="rating-star text-xs">★★★★★</div>
-                            </div>
-                        </div>
-                        <p class="text-gray-600 text-sm">"Bought steel rods and tiles, quality was excellent & delivery
-                            was on time. Will order again!"</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <div class="flex items-center gap-3 mb-3"><img src="https://api.dicebear.com/9.x/initials/svg?seed=Amit%20Sharma"
-     class="w-10 h-10 rounded-full object-cover">
-                            <div>
-                                <p class="font-semibold text-sm">Amit Sharma</p>
-                                <div class="rating-star text-xs">★★★★★</div>
-                            </div>
-                        </div>
-                        <p class="text-gray-600 text-sm">"The carpenter was skilled and completed my wardrobe in just 2
-                            days. Great platform!"</p>
-                    </div>
+                <span class="inline-block bg-[#a62323] text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide mb-3">Special Building Deals</span>
+                <h1 class="text-3xl md:text-5xl font-extrabold text-[#0a2540] leading-tight">
+                    Home Building &amp;<br><span class="text-[#a62323]">Improvement Store</span>
+                </h1>
+                <p class="text-gray-700 mt-3 text-sm md:text-base max-w-lg">
+                    10,000+ genuine building materials, interior products &amp; verified workers at wholesale prices — delivered directly to your site.
+                </p>
+                <div class="flex flex-wrap gap-3 mt-6">
+                    <a href="mart.html" class="bg-[#a62323] hover:bg-[#871c1c] text-white font-bold px-7 py-3 rounded-lg text-sm no-underline">Shop Now</a>
+                    <a href="tel:+919279509297" class="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea580c] text-white font-bold px-6 py-3 rounded-lg text-sm no-underline"><i class="fas fa-phone"></i> Call Now: +91 92795 09297</a>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <img src="img/slider_materials.png" alt="Majdoors Building Materials" class="rounded-2xl shadow-xl max-h-72 object-cover w-full">
+            </div>
+        </div>
+    </section>
+
+    <!-- Express Delivery Strip -->
+    <section class="max-w-4xl mx-auto px-4 my-6">
+        <div class="bg-[#f4edfa] border border-[#e6d6f5] rounded-xl px-6 py-4 flex items-center justify-between gap-4 flex-wrap">
+            <div>
+                <p class="text-purple-700 font-extrabold text-lg"><i class="fas fa-bolt mr-1"></i> Express Delivery in 4 Hours</p>
+                <p class="text-xs text-gray-600">Order before 4 PM to receive your order in 4 Hours &bull; On select pincodes &amp; products</p>
+            </div>
+            <i class="fas fa-truck-fast text-4xl text-[#a62323]"></i>
+        </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="max-w-7xl mx-auto px-4 py-6">
+        <h2 class="text-2xl font-extrabold text-gray-900 mb-5">Shop by Category</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+            <a href="mart.html?cat=electrical" class="mj-cat-card"><img src="img/slider_materials.png" alt="Electricals"><div class="mj-cat-label">Electricals</div></a>
+            <a href="mart.html?cat=hardware" class="mj-cat-card"><img src="img/construction_tools.png" alt="Power &amp; Hand Tools"><div class="mj-cat-label">Power &amp; Hand Tools</div></a>
+            <a href="mart.html?cat=construction" class="mj-cat-card"><img src="img/interior_option_1.png" alt="Plywood &amp; Laminates"><div class="mj-cat-label">Plywood &amp; Laminates</div></a>
+            <a href="mart.html?cat=hardware" class="mj-cat-card"><img src="img/construction_site.png" alt="Hardware"><div class="mj-cat-label">Hardware</div></a>
+            <a href="mart.html?cat=paints" class="mj-cat-card"><img src="img/interior_offer.png" alt="Paints &amp; Adhesives"><div class="mj-cat-label">Paints</div></a>
+            <a href="mart.html?cat=electrical" class="mj-cat-card"><img src="img/interior_option_2.png" alt="Lighting &amp; Fans"><div class="mj-cat-label">Lighting &amp; Fans</div></a>
+            <a href="mart.html?cat=plumbing" class="mj-cat-card"><img src="img/interior_option_3.png" alt="Bathroom"><div class="mj-cat-label">Bathroom</div></a>
+            <a href="mart.html?cat=plumbing" class="mj-cat-card"><img src="img/slider_services.png" alt="Plumbing"><div class="mj-cat-label">Plumbing</div></a>
+            <a href="interiors.html" class="mj-cat-card"><img src="img/slider_interior.png" alt="Kitchen"><div class="mj-cat-label">Kitchen</div></a>
+            <a href="mart.html?cat=construction" class="mj-cat-card"><img src="img/construction_site.png" alt="Construction Materials"><div class="mj-cat-label">Construction Materials</div></a>
+            <a href="services.html" class="mj-cat-card"><img src="img/slider_services.png" alt="Skilled Workers"><div class="mj-cat-label">Skilled Workers</div></a>
+            <a href="interiors.html" class="mj-cat-card"><img src="img/interior_offer.png" alt="Interiors"><div class="mj-cat-label">Home Interiors</div></a>
+        </div>
+    </section>
+
+    <!-- Explore our Best Deals -->
+    <section class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-2xl font-extrabold text-gray-900">Explore our Best Deals</h2>
+            <a href="mart.html" class="text-sm font-bold text-[#a62323] no-underline hover:underline">View All <i class="fas fa-arrow-right ml-1"></i></a>
+        </div>
+        <div class="mj-marquee-wrap">
+            <div id="dealsRow" class="mj-marquee-track">
+                <a href="mart.html?q=Bosch+Impact+Drill" class="mj-deal-card no-underline text-gray-900"><span class="mj-off-badge">39%<br>OFF</span><img src="img/construction_tools.png" alt="Drill Kit" class="w-full h-36 object-cover rounded-lg mb-3"><p class="font-bold text-sm line-clamp-2">Bosch Impact Drill &amp; Hand Tool Kit</p><p class="text-[#a62323] font-extrabold text-lg mt-2">&#8377;2,999</p><p class="text-[11px] text-gray-500">incl. GST &bull; <span class="line-through">&#8377;4,880</span></p></a>
+                <a href="mart.html?q=OPC+53+Cement" class="mj-deal-card no-underline text-gray-900"><span class="mj-off-badge">25%<br>OFF</span><img src="img/slider_materials.png" alt="Cement Pack" class="w-full h-36 object-cover rounded-lg mb-3"><p class="font-bold text-sm line-clamp-2">Premium OPC 53 Grade Cement (50kg)</p><p class="text-[#a62323] font-extrabold text-lg mt-2">&#8377;389</p><p class="text-[11px] text-gray-500">incl. GST &bull; <span class="line-through">&#8377;520</span></p></a>
+                <a href="mart.html?q=BWP+Marine+Plywood" class="mj-deal-card no-underline text-gray-900"><span class="mj-off-badge">48%<br>OFF</span><img src="img/interior_option_1.png" alt="Wardrobe Plywood" class="w-full h-36 object-cover rounded-lg mb-3"><p class="font-bold text-sm line-clamp-2">BWP Marine Grade Plywood 18mm Sheet</p><p class="text-[#a62323] font-extrabold text-lg mt-2">&#8377;2,450</p><p class="text-[11px] text-gray-500">incl. GST &bull; <span class="line-through">&#8377;4,690</span></p></a>
+                <a href="mart.html?q=Interior+Emulsion+Paint" class="mj-deal-card no-underline text-gray-900"><span class="mj-off-badge">35%<br>OFF</span><img src="img/interior_offer.png" alt="Interior Paint" class="w-full h-36 object-cover rounded-lg mb-3"><p class="font-bold text-sm line-clamp-2">Washable Interior Emulsion Paint (10L)</p><p class="text-[#a62323] font-extrabold text-lg mt-2">&#8377;2,199</p><p class="text-[11px] text-gray-500">incl. GST &bull; <span class="line-through">&#8377;3,390</span></p></a>
+                <a href="mart.html?q=SS+304+Kitchen+Sink" class="mj-deal-card no-underline text-gray-900"><span class="mj-off-badge">40%<br>OFF</span><img src="img/slider_interior.png" alt="Modular Kitchen" class="w-full h-36 object-cover rounded-lg mb-3"><p class="font-bold text-sm line-clamp-2">SS 304 Kitchen Sink &amp; Faucet Combo</p><p class="text-[#a62323] font-extrabold text-lg mt-2">&#8377;5,599</p><p class="text-[11px] text-gray-500">incl. GST &bull; <span class="line-through">&#8377;9,299</span></p></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Brands -->
+    <section class="max-w-7xl mx-auto px-4 py-6">
+        <h2 class="text-2xl font-extrabold text-gray-900 mb-4">Top Brands</h2>
+        <div class="mj-hscroll">
+            <div class="mj-brand-card"><p class="font-extrabold text-lg text-[#a62323]">HAVELLS</p><p class="text-xs text-gray-500 mt-1">Up to 40% off</p></div>
+            <div class="mj-brand-card"><p class="font-extrabold text-lg text-gray-900">BOSCH</p><p class="text-xs text-gray-500 mt-1">Up to 40% off</p></div>
+            <div class="mj-brand-card"><p class="font-extrabold text-lg text-blue-700">TAPARIA</p><p class="text-xs text-gray-500 mt-1">Up to 15% off</p></div>
+            <div class="mj-brand-card"><p class="font-extrabold text-lg text-red-600">ANCHOR</p><p class="text-xs text-gray-500 mt-1">Up to 50% off</p></div>
+            <div class="mj-brand-card"><p class="font-extrabold text-lg text-green-700">Greenply</p><p class="text-xs text-gray-500 mt-1">Extra 2% off</p></div>
+            <div class="mj-brand-card"><p class="font-extrabold text-lg text-gray-900">Hettich</p><p class="text-xs text-gray-500 mt-1">Up to 20% off</p></div>
+            <div class="mj-brand-card"><p class="font-extrabold text-lg text-orange-600">Polycab</p><p class="text-xs text-gray-500 mt-1">Up to 35% off</p></div>
+        </div>
+    </section>
+
+    <!-- Majdoors Service Cities Banner -->
+    <section class="max-w-7xl mx-auto px-4 py-6">
+        <div class="bg-gradient-to-r from-[#eef4fb] to-[#dce7f5] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-blue-100">
+            <div>
+                <h2 class="text-2xl font-extrabold text-[#a62323] mb-3">Majdoors Service Cities</h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="bg-white px-4 py-2 rounded-full text-xs font-bold shadow-sm border border-gray-200"><i class="fas fa-location-dot text-[#a62323] mr-1"></i> Bengaluru</span>
+                    <span class="bg-white px-4 py-2 rounded-full text-xs font-bold shadow-sm border border-gray-200"><i class="fas fa-location-dot text-[#a62323] mr-1"></i> Delhi NCR</span>
+                    <span class="bg-white px-4 py-2 rounded-full text-xs font-bold shadow-sm border border-gray-200"><i class="fas fa-location-dot text-[#a62323] mr-1"></i> Patna</span>
+                    <span class="bg-white px-4 py-2 rounded-full text-xs font-bold shadow-sm border border-gray-200"><i class="fas fa-location-dot text-[#a62323] mr-1"></i> Hyderabad</span>
+                    <span class="bg-white px-4 py-2 rounded-full text-xs font-bold shadow-sm border border-gray-200"><i class="fas fa-location-dot text-[#a62323] mr-1"></i> Chennai</span>
+                </div>
+            </div>
+            <a href="contact.html" class="bg-[#a62323] hover:bg-[#871c1c] text-white font-bold px-6 py-3 rounded-lg text-sm no-underline shrink-0">Request Bulk Quote</a>
+        </div>
+    </section>
+
+    <!-- SEO Content & FAQ (100% Majdoors) -->
+    <section class="bg-[#a62323] text-white mt-8 py-6 px-4 text-center">
+        <h2 class="text-2xl font-extrabold">Get Home Building Materials at Best Prices on Majdoors!</h2>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-10 space-y-6">
+        <div class="bg-white rounded-xl border border-gray-200 p-6 text-sm text-gray-700 leading-relaxed space-y-3">
+            <h3 class="text-lg font-extrabold text-gray-900">Majdoors — Shop of Home Building and Home Improvement Products</h3>
+            <p>Buying home-building requirements is easier than ever with Majdoors. Shop Tiles, Paints &amp; Adhesives, Plywood &amp; Laminates, Hardware, Power &amp; Hand Tools, Electricals, Lighting &amp; Fans, Bathroom, Plumbing, Kitchen, and verified skilled workers — sourced directly from manufacturers and trusted distributors for wholesale pricing.</p>
+            <p>Dealers, contractors, architects, and professionals can join Majdoors for bulk order pricing, GST invoices, and doorstep or on-site delivery.</p>
+        </div>
+
+        <div class="mj-faq space-y-3">
+            <h3 class="text-xl font-extrabold text-gray-900">Frequently Asked Questions</h3>
+            <details><summary>1. What is Majdoors &amp; what products/services are offered?</summary><p>Majdoors is a home building, improvement, and construction services platform offering hardware, electricals, wires, paints, plywood, tools, lighting, bath fittings, plumbing, kitchen essentials, and verified skilled workers.</p></details>
+            <details><summary>2. Do we get genuine branded products on Majdoors?</summary><p>Yes. Majdoors sells 100% genuine branded products sourced directly from brands and certified vendors including Polycab, Finolex, Havells, Asian Paints, Bosch, Taparia, Greenply, Hettich, and more.</p></details>
+            <details><summary>3. What are the accepted payment modes?</summary><p>UPI, Credit/Debit Cards, Net Banking, Pay on Delivery (select pincodes), and GST-billed bulk order payments.</p></details>
+            <details><summary>4. Can contractors and dealers place bulk orders?</summary><p>Yes. Contact our support team at +91 92795 09297 or WhatsApp us for special contractor/dealer bulk pricing and site delivery.</p></details>
+        </div>
+    </section>
+
+    <footer class="bg-[#0a2540] text-gray-300 pt-12 pb-6 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+            <div>
+                <div class="flex items-center gap-2 text-white mb-3">
+                    <i class="fas fa-hard-hat text-2xl"></i>
+                    <span class="text-xl font-extrabold">Majdoors</span>
+                </div>
+                <p class="text-xs leading-relaxed text-gray-400">Your trusted construction &amp; interior materials supplier in Bihar Sharif. Quality products at best prices.</p>
+                <div class="flex gap-2.5 mt-4">
+                    <a href="#" class="w-8 h-8 rounded bg-white/10 hover:bg-[#f97316] flex items-center justify-center text-white text-xs no-underline"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 rounded bg-white/10 hover:bg-[#f97316] flex items-center justify-center text-white text-xs no-underline"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/919279509297" target="_blank" rel="noopener" class="w-8 h-8 rounded bg-white/10 hover:bg-[#f97316] flex items-center justify-center text-white text-xs no-underline"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="w-8 h-8 rounded bg-white/10 hover:bg-[#f97316] flex items-center justify-center text-white text-xs no-underline"><i class="fab fa-youtube"></i></a>
                 </div>
             </div>
             <div>
-                <h3 class="text-2xl font-bold"><i class="fas fa-handshake text-orange"></i> Trusted Partners</h3>
-                <div class="flex flex-wrap gap-6 mt-6 items-center">
-                    <div class="bg-gray-50 px-6 py-3 rounded-xl"><span class="font-bold text-gray-400">UltraTech</span>
-                    </div>
-                    <div class="bg-gray-50 px-6 py-3 rounded-xl"><span class="font-bold text-gray-400">Havells</span>
-                    </div>
-                    <div class="bg-gray-50 px-6 py-3 rounded-xl"><span class="font-bold text-gray-400">Asian
-                            Paints</span></div>
-                    <div class="bg-gray-50 px-6 py-3 rounded-xl"><span class="font-bold text-gray-400">Finolex</span>
-                    </div>
-                </div>
-                <div class="mt-10">
-                    <h3 class="text-2xl font-bold mb-4"><i class="fas fa-question-circle text-orange"></i> FAQ</h3>
-                    <div class="space-y-3">
-                        <details class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm group">
-                            <summary class="cursor-pointer font-semibold flex justify-between items-center">How to book
-                                a service? <i
-                                    class="fas fa-chevron-down text-orange text-sm group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <p class="text-sm text-gray-600 mt-3">Browse Services, select a professional, choose your
-                                time slot, and confirm booking. It's that easy!</p>
-                        </details>
-                        <details class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm group">
-                            <summary class="cursor-pointer font-semibold flex justify-between items-center">Return
-                                policy on materials? <i
-                                    class="fas fa-chevron-down text-orange text-sm group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <p class="text-sm text-gray-600 mt-3">7 days hassle-free returns for unused products in
-                                original packaging.</p>
-                        </details>
-                        <details class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm group">
-                            <summary class="cursor-pointer font-semibold flex justify-between items-center">Are workers
-                                verified? <i
-                                    class="fas fa-chevron-down text-orange text-sm group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <p class="text-sm text-gray-600 mt-3">Yes! All workers undergo background verification,
-                                skill assessment, and ID verification before joining.</p>
-                        </details>
-                        <details class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm group">
-                            <summary class="cursor-pointer font-semibold flex justify-between items-center">Payment
-                                methods available? <i
-                                    class="fas fa-chevron-down text-orange text-sm group-open:rotate-180 transition-transform"></i>
-                            </summary>
-                            <p class="text-sm text-gray-600 mt-3">We accept UPI, cards, net banking, wallets, and cash
-                                on delivery for mart orders.</p>
-                        </details>
-                    </div>
-                </div>
+                <h4 class="text-white text-xs font-extrabold uppercase tracking-wider mb-3">Quick Links</h4>
+                <ul class="space-y-2 text-xs list-none p-0 m-0">
+                    <li><a href="index.html" class="text-gray-400 no-underline hover:text-white">Home</a></li>
+                    <li><a href="services.html" class="text-gray-400 no-underline hover:text-white">Services</a></li>
+                    <li><a href="mart.html" class="text-gray-400 no-underline hover:text-white">Mart</a></li>
+                    <li><a href="about.html" class="text-gray-400 no-underline hover:text-white">About Us</a></li>
+                    <li><a href="contact.html" class="text-gray-400 no-underline hover:text-white">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white text-xs font-extrabold uppercase tracking-wider mb-3">Categories</h4>
+                <ul class="space-y-2 text-xs list-none p-0 m-0">
+                    <li><a href="mart.html?cat=electrical" class="text-gray-400 no-underline hover:text-white">Electrical</a></li>
+                    <li><a href="mart.html?cat=plumbing" class="text-gray-400 no-underline hover:text-white">Plumbing</a></li>
+                    <li><a href="mart.html?cat=paints" class="text-gray-400 no-underline hover:text-white">Paints</a></li>
+                    <li><a href="mart.html?cat=flooring" class="text-gray-400 no-underline hover:text-white">Flooring</a></li>
+                    <li><a href="mart.html?cat=hardware" class="text-gray-400 no-underline hover:text-white">Hardware</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white text-xs font-extrabold uppercase tracking-wider mb-3">Contact</h4>
+                <ul class="space-y-2.5 text-xs text-gray-400 list-none p-0 m-0">
+                    <li><i class="fas fa-user mr-2 text-white/70"></i> Ravi Kumar (Owner)</li>
+                    <li><i class="fas fa-phone mr-2 text-white/70"></i> +91 9279509297</li>
+                    <li><i class="fas fa-envelope mr-2 text-white/70"></i> Service@majdoors.com</li>
+                    <li class="flex items-start gap-2"><i class="fas fa-location-dot mt-0.5 text-white/70"></i><span>Near Digital Duniya, Nala Road, Bihar Sharif, Nalanda, Bihar</span></li>
+                </ul>
             </div>
         </div>
+        <div class="max-w-7xl mx-auto pt-5 flex justify-end text-xs text-gray-400">
+            <p>&copy; 2026 Majdoors Mart. All rights reserved.</p>
+        </div>
+    </footer>
 
-    </main>
-    <div id="footer-container"></div>
-    <script src="js/api.js?v=23"></script>
-    <script src="js/main.js?v=23"></script>
-    <script src="js/app.js?v=23"></script>
-    <script src="js/pages.js?v=23"></script>
+    <script src="js/api.js?v=22"></script>
+    <script>
+        // Continuous marquee duplicate for seamless scrolling
+        const dealsRow = document.getElementById('dealsRow');
+        if (dealsRow) {
+            dealsRow.innerHTML += dealsRow.innerHTML;
+        }
+        // Hydrate live products (with deal/discount %) from backend if API is reachable
+        (async () => {
+            try {
+                if (typeof api === 'undefined' || !api.getProducts) return;
+                const res = await api.getProducts();
+                const items = Array.isArray(res) ? res : (res.products || []);
+                if (!items.length) return;
+                const dealItems = items.filter(p => p.isDeal || Number(p.discountPercent || p.dealPercent || 0) > 0);
+                const list = (dealItems.length ? dealItems : items).slice(0, 12);
+                const html = list.map(p => {
+                    const pct = Number(p.discountPercent || p.dealPercent || (p.mrp && p.price && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0));
+                    const badge = pct > 0 ? `${pct}%<br>OFF` : 'BEST<br>DEAL';
+                    const mrpHtml = p.mrp && p.mrp > p.price ? ` &bull; <span class="line-through">&#8377;${p.mrp}</span>` : '';
+                    return `
+                    <a href="mart.html?q=${encodeURIComponent(p.name || '')}" class="mj-deal-card no-underline text-gray-900">
+                        <span class="mj-off-badge">${badge}</span>
+                        <img src="${p.image || 'img/slider_materials.png'}" alt="${p.name || 'Product'}" class="w-full h-36 object-cover rounded-lg mb-3">
+                        <p class="font-bold text-sm line-clamp-2">${p.name || 'Product'}</p>
+                        <p class="text-[#a62323] font-extrabold text-lg mt-2">&#8377;${p.price || 0}</p>
+                        <p class="text-[11px] text-gray-500">incl. GST${mrpHtml}</p>
+                    </a>`;
+                }).join('');
+                dealsRow.innerHTML = html + html;
+            } catch (e) { /* keep fallback showcase deals */ }
+        })();
+    </script>
 </body>
-
 </html>
