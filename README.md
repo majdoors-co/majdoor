@@ -39,7 +39,7 @@ Run these commands from the project folder whenever you want to publish new chan
 ```bash
 git status
 git add .
-git commit -m "Describe your changes"
+git commit -m "Fix : Deploy website changes"
 git push
 ```
 
@@ -62,7 +62,7 @@ The workflow at `.github/workflows/deploy.yml` runs on pushes to `main` and can 
 Configure these under **Settings → Secrets and variables → Actions**:
 
 - Secrets: `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD`.
-- Repository variable: `FTP_SERVER_DIR` must be set to the FTP-relative directory confirmed from the FTP login listing: `./` if the website files are directly visible at login, or `public_html/` if a `public_html` directory contains them. The workflow stops before connecting for any other value.
+- Repository variable: `FTP_SERVER_DIR` must be set exactly to `./`, because the FTP login root is the website's `public_html` directory. Add it as a repository variable, not as a secret; the workflow stops before connecting for any other value.
 
 The workflow excludes uploads, PHP, environment files, database/config files, server `.htaccess`, generated-data folders, development metadata, and `README.md`. It does not enable `dangerous-clean-slate`. Review the dry-run output under **GitHub → Actions → Deploy to Hostinger (dry run)** before authorizing any live deployment; do not turn off dry-run until the target and proposed file changes are verified.
 
