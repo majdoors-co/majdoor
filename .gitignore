@@ -1,0 +1,21 @@
+# Local environment & secrets
+config/env.php
+.env
+.env.*
+
+# Logs & temporary files
+storage/logs/*.log
+storage/cache/*
+tmp/
+
+# User uploads (keep directory)
+uploads/*
+!uploads/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+vendor/

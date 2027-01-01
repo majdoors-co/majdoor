@@ -1,4 +1,4 @@
-name: Deploy to Hostinger (dry run)
+name: Deploy Majdoors.com to Hostinger
 
 on:
   push:
@@ -15,27 +15,13 @@ concurrency:
 
 jobs:
   deploy:
-    name: Verify Hostinger FTP deployment
+    name: Deploy to Hostinger (FTPS)
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Require a verified FTP target directory
-        shell: bash
-        env:
-          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
-        run: |
-          case "$FTP_SERVER_DIR" in
-            "./")
-              ;;
-            *)
-              echo "::error::Set the repository Actions variable FTP_SERVER_DIR to exactly ./ (not as a secret)."
-              exit 1
-              ;;
-          esac
-
-      - name: Preview FTP deployment (no remote changes)
+      - name: Deploy via explicit FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -44,30 +30,21 @@ jobs:
           port: 21
           protocol: ftps
           security: strict
-          server-dir: ${{ vars.FTP_SERVER_DIR }}
-          dry-run: true
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
           exclude: |
             **/.git*
             **/.git*/**
             **/.github/**
-            **/.gitignore
             **/node_modules/**
             **/vendor/**
             **/uploads/**
+            **/config/env.php
             **/.env
             **/.env.*
-            **/*.env
-            **/config.php
-            **/config/**
             **/database/**
             **/*.sql
-            **/*.sqlite
-            **/*.db
-            **/*.php
-            **/.htaccess
-            **/storage/**
-            **/cache/**
-            **/logs/**
+            **/storage/logs/**
+            **/storage/cache/**
             **/tmp/**
             **/.ftp-deploy-sync-state.json
             README.md
